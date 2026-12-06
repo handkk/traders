@@ -44,6 +44,10 @@ const routes: Routes = [
   {
     path: 'collections_report', loadChildren: () => import('../report-collections/report-collections.module').then(m => m.ReportCollectionsModule),
     title: 'S S T | Report Collections'
+  },
+  {
+    path: 'customer_bal_statement', loadChildren: () => import('../customer-statement/customer-statement.module').then(m => m.CustomerStatementModule),
+    title: 'S S T | Customer Balance Statement'
   }
   // { path: '', pathMatch: 'full', redirectTo: '/' }
 ];

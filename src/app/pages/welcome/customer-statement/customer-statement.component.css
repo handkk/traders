@@ -1,0 +1,56 @@
+h2 {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.padding-5 {
+    padding: 5px;
+}
+
+.border-line {
+    border: 1px solid #000;
+}
+
+@media print {
+    body {
+        width: 0;
+        height: 0;
+    }
+    .date-selection {
+        display: none;
+    }
+}
+
+.padding-r5 {
+    padding-right: 5px;
+}
+
+.padding-l10 {
+    padding-left: 10px;
+}
+
+.padding-10 {
+    padding: 10px;
+}
+
+.padding-l5 {
+    padding-left: 5px;
+}
+
+::ng-deep .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+    background-color: green;
+    color: #ffffff;
+}
+
+::ng-deep .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+    background-color: green;
+    color: #ffffff;
+}
+
+.item-header-style {
+    border-bottom: 1px dashed #000000;
+}
+
+.items-table {
+    margin-left: 20%;
+}

@@ -39,6 +39,9 @@
             <li nz-menu-item *ngIf="loggedInUser.username === 'admin' || (loggedInUser.apps.statement && loggedInUser.apps.statement.isView)">
               <a [routerLink]="['statement']">Statement</a>
             </li>
+            <li nz-menu-item *ngIf="loggedInUser.username === 'admin' || (loggedInUser.apps.statement && loggedInUser.apps.statement.isView)">
+              <a [routerLink]="['customer_bal_statement']">Customer Balance Statement</a>
+            </li>
             <li nz-menu-item *ngIf="loggedInUser.username === 'admin' || (loggedInUser.apps.billprint && loggedInUser.apps.billprint.isView)">
               <a [routerLink]="['bill_print']">Bill Print</a>
             </li>
