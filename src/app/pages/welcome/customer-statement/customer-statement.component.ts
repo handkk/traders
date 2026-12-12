@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import { MainService } from '../../main.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { differenceInCalendarDays } from 'date-fns';
 
 @Component({
   selector: 'app-customer-statement',
@@ -9,7 +10,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
   styleUrls: ['./customer-statement.component.css']
 })
 export class CustomerStatementComponent implements OnInit {
-  date = null;
+  date: Date[] | null = null;
   from_date = '';
   to_date = '';
   todayDate = new Date();
@@ -21,6 +22,8 @@ export class CustomerStatementComponent implements OnInit {
   total_balance = 0;
   open_balance = 0;
   dateFormat = 'dd-MM-yyyy';
+  disabledDate = (current: Date): boolean =>
+    differenceInCalendarDays(current, new Date()) > 0;
 
   constructor(
     private mainService: MainService,
@@ -28,6 +31,10 @@ export class CustomerStatementComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    const endDate = new Date();
+    const dateRange = [moment(endDate).subtract(3, 'months').toDate(), endDate];
+    this.date = dateRange;
+    this.onChange(dateRange);
     this.getCustomerStatement();
   }
 
